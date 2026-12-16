@@ -246,7 +246,8 @@ colors, fonts, layout, mood and voice. Pick an industry, choose one reference, a
                             "good_for": t["good_for"], "style": t["visual_styles"], "traits": short_traits(t["facets"]),
                             "colors": t["colors"][:5], "heading_font": t["fonts"].get("heading_google", ""),
                             "body_font": t["fonts"].get("body_google", ""), "wix_apps": t["wix_apps"],
-                            "demo_url": t["demo_url"], "has_blueprint": (ROOT / "data" / "blueprints" / f"{t['id']}.json").exists(),
+                            "demo_url": t["demo_url"], "thumbnail_url": t.get("thumbnail_url", ""),
+                            "has_blueprint": (ROOT / "data" / "blueprints" / f"{t['id']}.json").exists(),
                             "pages": _pages(t["id"])} for t in d["templates"]]}
     (ROOT / "data" / "index.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False) + "\n")
     dump(SITE / "api" / "catalog.json", d)

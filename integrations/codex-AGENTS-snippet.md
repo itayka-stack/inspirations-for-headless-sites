@@ -12,8 +12,13 @@ Base URL (BASE): https://raw.githubusercontent.com/itayka-stack/inspirations-for
 2. Find templates. Fetch `BASE/data/index.json` (about 230 KB, one row per template). Filter by `business_type`,
    `good_for`, `style` and `wix_apps`, prefer `has_blueprint: true` and templates whose `pages` cover the
    pages needed. Do not fetch `data/catalog.json` (5 MB) to choose.
-3. Offer TWO directions, each ONE template (never a blend): name, id, `demo_url`, colors, fonts, mood, and
-   what Wix apps it needs. Always show the person the reference (`demo_url`). Wait for their pick.
+3. Offer TWO directions, each ONE template (never a blend), and let the person SEE them before they pick.
+   Show each template's thumbnail (`thumbnail_url` in index.json) as an image, side by side, with its name, id,
+   a one-line look (colors, fonts, mood), the Wix apps it needs, and the reference (`demo_url`). In a client that
+   renders images or widgets (Claude desktop, claude.ai) show the two thumbnails as cards; in a terminal print
+   them as markdown images plus links. Then ask with a picker: 1. first template, 2. second template,
+   3. "None, design it from scratch" (build with your own design). Wait for the pick; build nothing before it.
+   A row with an empty `thumbnail_url` is shown by `demo_url` link only.
 4. Fetch `BASE/data/blueprints/<id>.json`. It is the real design of the template home page at 1440 px
    (`desktop`) and 390 px (`phone`): every panel (`boxes`) and text block (`texts`) with position, size and
    style in page pixels from the top-left; `text_columns` / `box_columns` name each row's values. A text row
