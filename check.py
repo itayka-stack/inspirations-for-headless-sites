@@ -102,6 +102,15 @@ def main():
         walk(json.loads(Path(__file__).with_name("data").joinpath("index.json").read_text()), "index")
     except OSError:
         pass
+    troot = Path(__file__).with_name("data").joinpath("thumbs")
+    if troot.is_dir():  # tiny thumbnails: one JPEG data URI per template, nothing else
+        for f in sorted(troot.iterdir()):
+            try:
+                assert f.suffix == ".txt" and f.stem in ids
+                txt = f.read_text()
+                assert len(txt) <= 30000 and re.fullmatch(r"data:image/jpeg;base64,/9j/[A-Za-z0-9+/=]+", txt)
+            except Exception:
+                bad.append("thumb %s" % f.name)
     if bad:
         print("LEAK CHECK FAILED\n  " + "\n  ".join(bad[:40])); return 1
     print("ok: %d templates, %d reference sites, %d blueprints, %d inner pages" % (len(d["templates"]), len(d["benchmarks"]), nbp, npages)); return 0

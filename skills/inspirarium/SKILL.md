@@ -17,12 +17,38 @@ Base URL (BASE): https://raw.githubusercontent.com/itayka-stack/inspirations-for
    `good_for`, `style` and `wix_apps`, prefer `has_blueprint: true` and templates whose `pages` cover the
    pages needed. Do not fetch `data/catalog.json` (5 MB) to choose.
 3. Offer TWO directions, each ONE template (never a blend), and let the person SEE them before they pick.
-   Show each template's thumbnail (`thumbnail_url` in index.json) as an image, side by side, with its name, id,
-   a one-line look (colors, fonts, mood), the Wix apps it needs, and the reference (`demo_url`). In a client that
-   renders images or widgets (Claude desktop, claude.ai) show the two thumbnails as cards; in a terminal print
-   them as markdown images plus links. Then ask with a picker: 1. first template, 2. second template,
-   3. "None, design it from scratch" (build with your own design). Wait for the pick; build nothing before it.
-   A row with an empty `thumbnail_url` is shown by `demo_url` link only.
+   What the person cares about is how their website would look, so the picture is the card, not the name.
+   NEVER show the template name, id or slug to the person (use them only internally to fetch the blueprint).
+   Each direction is ONE card in exactly this format, the two cards side by side (widget or cards in Claude
+   desktop / claude.ai) or one after the other (terminal), no other text per card:
+
+   ```
+   **Direction 1: <Tone label>**
+   [![How your site would look](<thumbnail_url>)](<demo_url>)
+   <One plain sentence on the look: colors in words, type feel, hero, density. No hex codes, no font names.>
+   Needs: <Wix apps, or "nothing extra">  ·  [See it live](<demo_url>)
+   ```
+
+   Tone label = two or three words: the template's `style` words (Warm, Elegant, Bold, Clean, Vibrant, Modern,
+   Natural, Minimalist...), then the first mood word of `traits` if there is room, then "Dark" if `traits` says
+   dark. Capitalized, comma separated, no duplicates (e.g. "Warm, Elegant" / "Bold, Dark" / "Clean, Calm").
+   The two directions must have different labels. The image is large (card width), linked to the live demo.
+   A row with an empty `thumbnail_url` shows the "See it live" link only.
+   The person must see BOTH thumbnails at once, next to each other, and choose by looking at them. Render the
+   two cards in ONE view with a "Build this one" button under each and take the pick from the click or the reply.
+   Do NOT use a text-only multiple-choice picker for this: it hides the images and shows one option at a time.
+   - Widget (Claude desktop / claude.ai): widgets block remote images, so `thumbnail_url` will NOT show. Fetch
+     `BASE/data/thumbs/<id>.txt` for each of the two templates (one line, a ready JPEG data URI, about 9 KB) and
+     use it verbatim as the `<img src>`. Copy the whole string exactly, never shorten or retype it. Build BOTH cards
+     before you show the widget.
+   - Terminal or any client that renders markdown images: use the markdown card with `thumbnail_url`.
+   - If an image still does not render, print the two markdown cards with their "See it live" links.
+   Offer a third choice, "None, design it from scratch" (build with your own design), as a plain line under the cards.
+   Wait for the pick; build nothing before it.
+   Once the person has picked, confirm it in one line and give them a way to start from that template themselves:
+   the live design (`demo_url`, as "See it live") and "Use this template in Wix"
+   (`https://www.wix.com/website-template/view/html/<id>`, built from the row's `id`), then build as below.
+   Keep the template name and id out of the visible link text.
 4. Fetch `BASE/data/blueprints/<id>.json`. It is the real design of the template home page at 1440 px
    (`desktop`) and 390 px (`phone`): every panel (`boxes`) and text block (`texts`) with position, size and
    style in page pixels from the top-left; `text_columns` / `box_columns` name each row's values. A text row
@@ -38,7 +64,7 @@ Base URL (BASE): https://raw.githubusercontent.com/itayka-stack/inspirations-for
    is for the exact business kind asked; otherwise use placeholders and offer generated images.
    Resize with `/v1/fill/w_<w>,h_<h>,al_c,q_85/img.jpg` appended to the image URL.
 8. Fonts: `heading_font` / `body_font` are free Google fonts close to the original; the blueprint names the real font.
-9. Never reuse the demo's text, brand name or logo. Finish by linking the reference template (name, id, demo_url).
+9. Never reuse the demo's text, brand name or logo. Finish by linking the reference design as "Reference design" (`demo_url`); no template name or id.
 
 ## Platforms
 
