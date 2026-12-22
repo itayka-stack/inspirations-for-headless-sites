@@ -36,11 +36,15 @@ Base URL (BASE): https://raw.githubusercontent.com/itayka-stack/inspirations-for
    The person must see BOTH thumbnails at once, next to each other, and choose by looking at them. Render the
    two cards in ONE view with a "Build this one" button under each and take the pick from the click or the reply.
    Do NOT use a text-only multiple-choice picker for this: it hides the images and shows one option at a time.
-   - Widget (Claude desktop / claude.ai): widgets block remote images, so `thumbnail_url` will NOT show. Fetch
-     `BASE/data/thumbs/<id>.txt` for each of the two templates (one line, a ready JPEG data URI, about 9 KB) and
-     use it verbatim as the `<img src>`. Copy the whole string exactly, never shorten or retype it. Build BOTH cards
-     before you show the widget.
-   - Terminal or any client that renders markdown images: use the markdown card with `thumbnail_url`.
+   - Widget: if you have a tool that shows a widget (Claude desktop, Claude Code in the desktop app, claude.ai),
+     call it; writing the cards as text is not showing them. Widgets block remote images, so the widget loads each
+     thumbnail itself: give each card `<img data-id="<id>" alt="How your site would look">` and end the widget
+     with this script, unchanged:
+     `<script>document.querySelectorAll('img[data-id]').forEach(async i=>{try{const r=await fetch('https://cdn.jsdelivr.net/gh/itayka-stack/inspirations-for-headless-sites@main/data/thumbs/'+i.dataset.id+'.txt');i.src=(await r.text()).trim()}catch(e){}})</script>`
+     Never type an image address or image data yourself: a retyped one is wrong. Each "Build this one" button
+     sends "Build direction 1" or "Build direction 2" (sendPrompt where the widget has it).
+   - No widget tool (a terminal, Cursor, Codex): use the markdown card, with `thumbnail_url` copied from the row
+     by code (print the two rows), never typed from memory.
    - If an image still does not render, print the two markdown cards with their "See it live" links.
    Offer a third choice, "None, design it from scratch" (build with your own design), as a plain line under the cards.
    Wait for the pick; build nothing before it.
